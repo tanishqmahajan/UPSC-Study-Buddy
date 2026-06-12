@@ -6,6 +6,26 @@ import { useRouter } from "next/navigation";
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 const STORAGE_KEY = "race_hub_auth";
 
+// Fallback API key used whenever no key is present, so the app works without a
+// real sign-in (personal use).
+const FALLBACK_API_KEY = "rSbCgPGzMKGjupE4ggXygtBbLRtu3oI7KJciSu_i6bU";
+
+function readStoredApiKey() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return "";
+    const session = JSON.parse(raw);
+    return session?.apiKey || "";
+  } catch (_) {
+    return "";
+  }
+}
+
+// Returns the stored API key, or the fallback key when none is present.
+export function getEffectiveApiKey() {
+  return readStoredApiKey() || FALLBACK_API_KEY;
+}
+
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
@@ -16,16 +36,22 @@ export function AuthProvider({ children }) {
     const validate = async () => {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) { setLoading(false); return; }
-        const session = JSON.parse(raw);
-        if (!session?.apiKey) { setLoading(false); return; }
+        const stored = raw ? JSON.parse(raw) : null;
+        // Fall back to the personal API key when no session is stored.
+        const session = stored?.apiKey ? stored : { apiKey: FALLBACK_API_KEY };
         if (API_BASE_URL) {
           const res = await fetch(`${API_BASE_URL}/user/me`, {
             headers: { "X-API-Key": session.apiKey },
           });
           if (res.ok) {
-            setAuth(session);
-          } else {
+            const data = await res.json().catch(() => ({}));
+            setAuth({
+              ...session,
+              userId: session.userId ?? data.user_id,
+              name: session.name ?? data.name,
+              email: session.email ?? data.email,
+            });
+          } else if (stored?.apiKey) {
             localStorage.removeItem(STORAGE_KEY);
           }
         } else {
@@ -81,14 +107,8 @@ export function useRequireAuth() {
 }
 
 export function getAuthHeaders() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    const session = JSON.parse(raw);
-    return session?.apiKey ? { "X-API-Key": session.apiKey } : {};
-  } catch (_) {
-    return {};
-  }
+  const apiKey = getEffectiveApiKey();
+  return apiKey ? { "X-API-Key": apiKey } : {};
 }
 
 export async function apiSignup({ email, name, phone, password }) {

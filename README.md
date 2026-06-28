@@ -1,11 +1,15 @@
-# Kapil vs Divya Race App
+# UPSC Study Buddy : AI-Powered Preparation & Knowledge System
 
-Attractive **Next.js frontend** + Python Lambda backend for a points race:
+An **AI-powered UPSC preparation platform** built with a **Next.js frontend** and a **Python (AWS Lambda) backend**.
 
-- `+ New Class` = 3 points
-- `+ Revision` = 2 points
-- `+ Ticket Resolved` = 4 points
-- Milestone rewards at 20, 40, 70, 100 points
+Core modules:
+
+- **Study Session Recorder** — track study/revision sessions with audio, video and screen capture
+- **Q&A** — practice and review questions
+- **Syllabus Tracker** — organise progress across the UPSC syllabus
+- **Mock Interview** — interview practice module
+- **Answer Evaluation** — AI-assisted answer review
+- **Mission & Progress Hub** — daily goals, milestones and progress insights
 
 ## Project Structure
 

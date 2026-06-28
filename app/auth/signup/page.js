@@ -38,15 +38,15 @@ export default function SignupPage() {
       <div className="auth-center">
         <div className="auth-card">
           <div className="auth-brand">
-            <span className="brand-mark">KD</span>
-            <span className="brand-text">Race Hub</span>
+            <span className="brand-mark">UB</span>
+            <span className="brand-text">UPSC Buddy</span>
           </div>
           <h1 className="auth-title">Create account</h1>
           <form onSubmit={handleSubmit} className="auth-form">
             <label className="auth-label">Full name</label>
             <input
               className="auth-input"
-              placeholder="Kapil Kumar"
+              placeholder="Enter your full name"
               value={form.name}
               onChange={field("name")}
               required

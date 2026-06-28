@@ -8,8 +8,10 @@ import { useAuth } from "../lib/auth";
 const NAV_ITEMS = [
   { key: "home", label: "Home", href: "/", icon: "🏠" },
   { key: "recorder", label: "Recorder", href: "/recorder", icon: "🎙️" },
-  { key: "syllabus", label: "Syllabus", href: "/syllabus", icon: "📘" },
-  { key: "mission", label: "Mission", href: "/mission", icon: "🎯" },
+  { key: "interview", label: "Interview", href: "/interview", icon: "🧑‍⚖️" },
+  { key: "answer-eval", label: "Answer Eval", href: "/answer-eval", icon: "📝" },
+  { key: "syllabus", label: "Progress Hub", href: "/syllabus", icon: "📘" },
+  { key: "mission", label: "Journey", href: "/mission", icon: "🎯" },
   { key: "qna", label: "QnA", href: "/qna", icon: "💬" },
   { key: "search", label: "Search", href: "/search", icon: "🔍" },
   { key: "content", label: "Content", href: "/content", icon: "📂" },
@@ -63,8 +65,8 @@ export default function MainMenu({ active = "" }) {
 
       <aside className={`side-drawer ${open ? "open" : ""}`} aria-label="Main menu">
         <div className="side-drawer-brand">
-          <span className="brand-mark">KD</span>
-          <span className="brand-text">Race Hub</span>
+          <span className="brand-mark">UB</span>
+          <span className="brand-text">UPSC Buddy</span>
         </div>
         <nav className="side-nav">
           {NAV_ITEMS.map((item, i) => (

@@ -2,8 +2,8 @@ import "./globals.css";
 import ClientLayout from "./components/ClientLayout";
 
 export const metadata = {
-  title: "Kapil vs Divya Race",
-  description: "Milestone reward race app"
+  title: "UPSC Study Buddy",
+  description: "AI-Powered Preparation & Knowledge System"
 };
 
 export default function RootLayout({ children }) {
